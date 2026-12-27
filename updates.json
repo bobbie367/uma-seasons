@@ -1,0 +1,28 @@
+{
+ "mods": [
+  {
+   "id": "uma_seasons",
+   "name": "Uma Seasons",
+   "version": "1.1.0",
+   "minecraft": "~26.3",
+   "file": "uma_seasons-1.1.0.jar",
+   "size": 225150,
+   "sha256": "d53f00bf8e953844a3107d10af63715dca3f44ccf7be340d010240217ceab3a0",
+   "news": [
+    "The first public version: four seasons, blizzards, avalanches, floods and wild fires"
+   ]
+  },
+  {
+   "id": "uma_updater",
+   "name": "Uma Updater",
+   "version": "1.0.0",
+   "minecraft": "~26.3",
+   "file": "uma_updater-1.0.0.jar",
+   "size": 23291,
+   "sha256": "181c1c8935f343faad691759e6e39e54b99fdc410ee2b546b53559fd75d9d019",
+   "news": [
+    "The first public version"
+   ]
+  }
+ ]
+}

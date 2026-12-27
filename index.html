@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uma Seasons</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free mod for Minecraft Java 26.3: four seasons of 15 days, leaves that pile up, deep snow, blizzards, avalanches, spring floods and summer fires.">
+<meta property="og:title" content="Uma Seasons, a Minecraft mod">
+<meta property="og:description" content="Four seasons of 15 days. Fall rolls down the mountains, snow breaks flat roofs, one snowball starts an avalanche.">
+<meta property="og:image" content="https://bobbie367.github.io/uma-seasons/pictures/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2379a83a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23e3c02c' d='M8 0h8v8H8z'/%3E%3Cpath fill='%23fff' d='M0 8h8v8H0z'/%3E%3Cpath fill='%23b4501d' d='M8 8h8v8H8z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--rust:#8c3515;--cream:#fff6e6;--gold:#ffc629;--ink:#241a14;--leaf:#4f7a22;--straw:#ecd274;--snow:#eef4f7;--night:#1c2f4a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--snow);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Black","Arial Black",system-ui,-apple-system,Roboto,Arial,sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,84px)}
+h2{font-size:clamp(28px,3.4vw,46px)}
+h3{font-size:21px}
+p,li{max-width:62ch}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.pad{padding:clamp(28px,5vw,72px) max(5vw,18px)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(100svh,860px);background:var(--rust);color:var(--cream)}
+.top>div{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.top p{font-size:clamp(17px,1.5vw,21px)}
+.get{align-self:start;display:inline-block;background:var(--gold);color:var(--ink);font-size:24px;font-weight:800;text-decoration:none;padding:18px 38px;border-radius:8px;box-shadow:0 6px 0 #b98400}
+.get:hover{background:#ffd557}
+.get:active{transform:translateY(4px);box-shadow:0 2px 0 #b98400}
+.get:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.top small{font-size:15px;line-height:1.5}
+.how{background:var(--cream)}
+.how ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:26px;padding:0;list-style-position:inside}
+.how li::marker{font-weight:900;color:var(--rust);font-size:26px}
+.how li p{margin-top:6px}
+code{font:600 .92em Consolas,Menlo,monospace;overflow-wrap:anywhere}
+.season{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.season:nth-of-type(even)>figure{order:2}
+.season figure{aspect-ratio:16/10}
+.season>div{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.fall{background:#b4501d;color:var(--cream)}
+.winter{background:var(--snow)}
+.spring{background:var(--leaf);color:#fffdf2}
+.summer{background:var(--straw)}
+.storm{background:var(--night);color:#eaf2fb}
+.storm .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;margin-top:26px}
+.storm>p{margin-top:14px}
+.storm figure img{aspect-ratio:16/10;height:auto;border-radius:4px}
+.storm figcaption{margin-top:10px;font-size:16px}
+.care{background:var(--gold)}
+.care ul{columns:2;column-gap:48px;margin-top:20px;padding-left:20px}
+.care li{break-inside:avoid;margin-bottom:12px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;background:var(--cream)}
+.more p{margin-top:8px}
+footer{background:var(--ink);color:#e9ddd0;font-size:15px}
+footer p{max-width:none;margin-bottom:8px;overflow-wrap:anywhere}
+@media(max-width:820px){
+ .top,.season{grid-template-columns:minmax(0,1fr)}
+ .top figure{order:-1;height:36svh}
+ .top{min-height:0}
+ .season:nth-of-type(even)>figure{order:0}
+ .how ol,.more,.storm .three{grid-template-columns:minmax(0,1fr)}
+ .care ul{columns:1}
+ .get{align-self:stretch;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="pad">
+  <h1>Uma Seasons</h1>
+  <p>A free mod that gives Minecraft four real seasons. Fall rolls down the mountains, snow breaks your flat roof, and one snowball can start an avalanche.</p>
+  <a class="get" href="files/UmaSeasons-1.1.0.zip" download>Download</a>
+  <small>Version 1.1.0, one zip file, 231 KB. For Minecraft Java Edition 26.3 with Fabric.<br>On your phone? Open this page on your computer, the mod does not run on phones or consoles.<br>This is the only download button here. No ads, no sign-up.</small>
+ </div>
+ <figure><img src="pictures/hero.jpg" width="1600" height="900" alt="A mountain by a river in fall, covered in golden, orange and red trees that are bare at the top"></figure>
+</header>
+<main>
+<section class="how pad">
+ <h2>Install it in four steps</h2>
+ <ol>
+  <li><strong>Get Fabric</strong><p>Go to <a href="https://fabricmc.net/use/installer/">fabricmc.net</a>, start the installer, choose Minecraft 26.3.</p></li>
+  <li><strong>Open the zip</strong><p>Inside is a manual and a folder called <code>mods</code> with two files.</p></li>
+  <li><strong>Copy the two files</strong><p>Put them into your own mods folder. On Windows press the Windows key and R, then type <code>%appdata%\.minecraft\mods</code></p></li>
+  <li><strong>Play</strong><p>Choose the Fabric profile in the launcher. In your world type <code>/season</code>. If it answers, it works.</p></li>
+ </ol>
+</section>
+<section class="season fall">
+ <figure><img loading="lazy" src="pictures/fall.jpg" width="1600" height="900" alt="Orange leaves piled up on one side of a stone wall, the other side is bare"></figure>
+ <div class="pad"><h2>Fall</h2><p>It starts on the peaks and climbs down. Leaves turn, drop, and the wind piles them up behind every wall. Jump in: a deep pile breaks your fall.</p><p>Fill your chests now. Nothing grows in winter.</p></div>
+</section>
+<section class="season winter">
+ <figure><img loading="lazy" src="pictures/winter.jpg" width="1600" height="900" alt="A wooden house and a stone wall in deep snow, and a bare patch of grass around a row of torches"></figure>
+ <div class="pad"><h2>Winter</h2><p>Snow does not stop at one layer. It stacks, drifts and slides. Flat wooden roofs break under eight layers, steep ones dump it at your door. A row of torches never gets buried.</p><p>Lakes freeze from the shore in. Sprint on thin ice and you are swimming.</p></div>
+</section>
+<section class="season avalanche">
+ <figure><img loading="lazy" src="pictures/avalanche.jpg" width="1600" height="900" alt="An avalanche: a white cloud of snow runs down between bare trees and leaves a track of bare ground"></figure>
+ <div class="pad"><h2>One snowball</h2><p>A pile two layers higher than its neighbor slides. Most slides stop. After a week of storms, the whole slope comes down. Trees hold it back, so think twice before you cut them.</p></div>
+</section>
+<section class="storm pad">
+ <h2>Blizzards turn your world blue</h2>
+ <p>Out in the storm you lose hearts and get hungry twice as fast. A house stops that. The blue only leaves when the house is warm: two torches, or one fire.</p>
+ <div class="three">
+  <figure><img loading="lazy" src="pictures/storm_out.jpg" width="1600" height="900" alt="Outside in a blizzard, everything is tinted blue"><figcaption>Outside: cold and blue.</figcaption></figure>
+  <figure><img loading="lazy" src="pictures/storm_cold.jpg" width="1600" height="900" alt="Inside a house without any heat, still tinted blue"><figcaption>Inside, no fire: safe, but still blue.</figcaption></figure>
+  <figure><img loading="lazy" src="pictures/storm_warm.jpg" width="1600" height="900" alt="The same room with two torches, the blue is gone"><figcaption>Two torches later: warm.</figcaption></figure>
+ </div>
+</section>
+<section class="season spring">
+ <figure><img loading="lazy" src="pictures/spring.jpg" width="1600" height="900" alt="A river over its banks in spring, snow is left in the shade"></figure>
+ <div class="pad"><h2>Spring</h2><p>Snow in the sun melts first, so the last white patches are a copy of the shadows. All that water goes somewhere: rivers climb over low banks for some days, and an avalanche can leave a pond.</p></div>
+</section>
+<section class="season summer">
+ <figure><img loading="lazy" src="pictures/summer.jpg" width="1600" height="900" alt="A line of fire runs through dry yellow grass and leaves burnt ground behind it"></figure>
+ <div class="pad"><h2>Summer</h2><p>Small ponds dry up and the grass turns yellow. One dry lightning strike can send a fire running with the wind until it meets water. Burnt ground grows new trees fast.</p></div>
+</section>
+<section class="care pad">
+ <h2>Read this before you use it in a world you love</h2>
+ <ul>
+  <li><strong>Make a copy of your world first.</strong> The mod changes the land.</li>
+  <li>Flat roofs of wood, wool, glass or hay break under deep snow while you are near. Stairs and stone hold.</li>
+  <li>Spring floods can wash crops off low river banks.</li>
+  <li>Summer fires burn forests. In the wild they keep about 15 blocks away from a bed; a wooden house without a bed can burn.</li>
+  <li>Avalanches can hurt you.</li>
+  <li>Each of these can be switched off in <code>config/uma_seasons.properties</code>.</li>
+ </ul>
+</section>
+<section class="more pad">
+ <div><h3>With friends</h3><p>Everybody needs the same version, and so does the server. A friend without the mod gets a message that says what is missing. A server only needs the file <code>uma_seasons</code>.</p></div>
+ <div><h3>Updates</h3><p>The second file, <code>uma_updater</code>, looks at this page once per game start. If something is new it says "New pending update" and tells you what would happen. It downloads nothing until you press the button. You can leave it out.</p></div>
+ <div><h3>Get rid of it</h3><p>Close the game and delete the two files, best in summer. Snow that lies there stays, piles of leaves vanish.</p></div>
+</section>
+</main>
+<footer class="pad">
+ <p>To check your zip, its SHA-256 is <code>2e97dd6672aaa886a2f1ee1705da7391177b9e708d92c39f47ced5aab5ce422e</code></p>
+ <p>Free to use, alone, on servers and in videos. Please link to this page and do not upload the files elsewhere.</p>
+ <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+</body>
+</html>
