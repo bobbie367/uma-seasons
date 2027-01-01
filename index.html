@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{position:relative;overflow:hidden;background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr)}
 .scene{position:relative;margin-top:-9vw}
 .frame{position:relative;aspect-ratio:720/896;background:url(clips/year-phone.jpg) 0 0/100% 100%;-webkit-mask:linear-gradient(transparent 1%,#000 10%);mask:linear-gradient(transparent 1%,#000 10%)}
-.frame video{position:absolute;inset:0;height:100%;background:none}
+.frame video{position:absolute;inset:0;height:100%;background:none;object-fit:cover}
 .intro{order:-1;position:relative;z-index:2;padding:26px var(--side) 0}
 .intro p{margin-top:12px;font-size:18px;line-height:1.45}
 .intro p,.get p{text-shadow:0 0 5px var(--glow),0 0 10px var(--glow),0 0 18px var(--glow)}
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .year{position:relative;z-index:4;background:var(--ink);color:#e6eeff;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"now now" "play strip" "names names";gap:12px 14px;padding:14px var(--side) 22px}
 .now{grid-area:now;max-width:none;display:grid;gap:4px;min-height:76px;align-content:start}
-.now strong{font-size:24px;line-height:1.1;color:#fff}
+.now strong{font-size:24px;line-height:1.1;color:#fff;min-height:44px;display:flex;align-items:center;white-space:nowrap}
 .now span{line-height:1.35}
 .strip{grid-area:strip;position:relative;height:36px;align-self:center;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/60 - 1px),var(--ink) calc(100%/60 - 1px) calc(100%/60)),linear-gradient(90deg,#698e23 0.000% 1.667%,#6b8e23 1.667% 3.333%,#768d22 3.333% 5.000%,#98851b 5.000% 6.667%,#a57c13 6.667% 8.333%,#b3750a 8.333% 10.000%,#b97007 10.000% 11.667%,#bc6d04 11.667% 13.333%,#bd6d04 13.333% 15.000%,#bf6e0b 15.000% 16.667%,#c27317 16.667% 18.333%,#c57824 18.333% 20.000%,#c77c2f 20.000% 21.667%,#bc9e7e 21.667% 23.333%,#d9d2c9 23.333% 25.000%,#eae7e4 25.000% 26.667%,#ebe8e5 26.667% 28.333%,#eae8e4 28.333% 30.000%,#ebe8e5 30.000% 31.667%,#ebe9e6 31.667% 33.333%,#ece9e6 33.333% 35.000%,#ece9e6 35.000% 36.667%,#ece9e6 36.667% 38.333%,#ece9e6 38.333% 40.000%,#ece9e6 40.000% 41.667%,#ece9e6 41.667% 43.333%,#ece9e6 43.333% 45.000%,#edeae7 45.000% 46.667%,#ece9e6 46.667% 48.333%,#ece9e6 48.333% 50.000%,#ece9e6 50.000% 51.667%,#d7cfc5 51.667% 53.333%,#c1af9b 53.333% 55.000%,#beaa91 55.000% 56.667%,#bca88d 56.667% 58.333%,#baa78a 58.333% 60.000%,#b5a781 60.000% 61.667%,#a8ab70 61.667% 63.333%,#9aab64 63.333% 65.000%,#88ab54 65.000% 66.667%,#7ea64c 66.667% 68.333%,#79a248 68.333% 70.000%,#709b37 70.000% 71.667%,#6b9630 71.667% 73.333%,#66932c 73.333% 75.000%,#629126 75.000% 76.667%,#628f23 76.667% 78.333%,#648f23 78.333% 80.000%,#658e23 80.000% 81.667%,#678e23 81.667% 83.333%,#678e23 83.333% 85.000%,#678e23 85.000% 86.667%,#678e23 86.667% 88.333%,#678e23 88.333% 90.000%,#688e23 90.000% 91.667%,#688e23 91.667% 93.333%,#688e23 93.333% 95.000%,#688e23 95.000% 96.667%,#688e23 96.667% 98.333%,#678e23 98.333% 100.000%)}
 #day{-webkit-appearance:none;appearance:none;position:absolute;top:-10px;left:calc(100%/120 - 11px);width:calc(100% - 100%/60 + 22px);height:56px;margin:0;background:none;cursor:grab;touch-action:pan-y}
@@ -77,6 +77,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .play:hover,.names button:hover{background:#2f4475}
 .play i{width:18px;height:20px;background:linear-gradient(90deg,#fff 6px,transparent 6px 12px,#fff 12px)}
 .play.off i{background:#fff;clip-path:polygon(0 0,34% 0,34% 20%,67% 20%,67% 40%,100% 40%,100% 60%,67% 60%,67% 80%,34% 80%,34% 100%,0 100%)}
+.loud,.hear{border:0;display:grid;place-items:center}
+.loud svg,.hear svg{fill:currentColor}
+.loud .w,.hear .w,.loud.on .x,.hear.on .x{display:none}
+.loud.on .w,.hear.on .w{display:inline}
+.loud{grid-area:now;justify-self:end;align-self:start;min-height:44px;padding:4px 14px 4px 12px;grid-auto-flow:column;gap:10px;background:#22335a;font-size:15px;font-weight:600;white-space:nowrap}
+.loud svg{width:28px;height:24px}
+.loud i{font-style:normal;white-space:pre}
+@media(max-width:409.9px){.loud i{display:none}.loud span{text-transform:capitalize}}
+@media(max-width:345.9px){.loud span{display:none}h1{font-size:36px}}
+.loud:hover{background:#2f4475}
+.loud.on{background:#e6eeff;color:var(--ink)}
 .names{grid-area:names;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .names button{min-height:56px;padding:7px 2px 5px;border:0;background:#1a294b;font-size:14px;line-height:1.2;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .names button[aria-current]{background:#e6eeff;color:var(--ink)}
@@ -91,10 +102,14 @@ html:not(.js) .play,html:not(.js) .strip,html:not(.js) .names,html:not(.js) .cop
 .clip{margin-inline:calc(var(--side)*-1)}
 .clip video{box-shadow:0 0 0 4px var(--ink)}
 .pair .clip{margin-inline:0}
+.hear{position:absolute;right:64px;bottom:12px;width:44px;height:44px;padding:0;background:rgba(15,27,51,.78);color:#fff}
+.hear svg{width:28px;height:24px}
+.hear.on{background:#e6eeff;color:var(--ink)}
+.slope .hear{right:12px;bottom:46px}
 .hold{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:0;background:rgba(15,27,51,.78);display:grid;place-items:center}
 .hold i{width:14px;height:16px;background:linear-gradient(90deg,#fff 5px,transparent 5px 9px,#fff 9px)}
 .hold.off i{background:#fff;clip-path:polygon(0 0,34% 0,34% 20%,67% 20%,67% 40%,100% 40%,100% 60%,67% 60%,67% 80%,34% 80%,34% 100%,0 100%)}
-.hold:focus-visible{outline-color:var(--gold)}
+.hold:focus-visible,.hear:focus-visible{outline-color:var(--gold)}
 .fall{--c:var(--fall);--at:-300px}
 .winter{--c:var(--winter)}
 .fall .clip,.storm .clip,.winter .clip{margin-top:30px}
@@ -117,7 +132,7 @@ html:not(.js) .play,html:not(.js) .strip,html:not(.js) .names,html:not(.js) .cop
 .pair .band::before{display:none}
 .pair .words{position:relative;background:var(--c);padding:34px var(--side) 0}
 .pair .clip video{box-shadow:none;aspect-ratio:16/9;object-fit:cover}
-.pair .hold{bottom:46px}
+.pair .hold,.pair .hear{bottom:46px}
 .spring{--c:var(--spring);--at:-1000px}
 .summer{--c:var(--summer);--at:-150px}
 .how{--c:var(--paper);--at:-480px}
@@ -176,7 +191,9 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
  .get{--glow:var(--sky);grid-area:2/1;z-index:4;background:none;color:inherit;padding:clamp(14px,2.6vh,28px) 0 0 calc(var(--side) + 4px)}
  .get p{margin-top:14px;font-size:16px;line-height:1.42}
  .year{grid-area:3/1/4/3;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"now now" "play strip" ". names";gap:8px 18px;padding:12px var(--side) 14px}
- .now{display:flex;align-items:baseline;gap:20px;min-height:0}
+ .now{display:flex;align-items:baseline;gap:20px;min-height:0;padding-right:190px}
+ .now strong{min-height:0}
+ .loud{align-self:center;min-height:40px;margin-block:-6px}
  .strip{background:repeating-linear-gradient(90deg,transparent 0 calc(100%/60 - 2px),var(--ink) calc(100%/60 - 2px) calc(100%/60)),linear-gradient(90deg,#698e23 0.000% 1.667%,#6b8e23 1.667% 3.333%,#768d22 3.333% 5.000%,#98851b 5.000% 6.667%,#a57c13 6.667% 8.333%,#b3750a 8.333% 10.000%,#b97007 10.000% 11.667%,#bc6d04 11.667% 13.333%,#bd6d04 13.333% 15.000%,#bf6e0b 15.000% 16.667%,#c27317 16.667% 18.333%,#c57824 18.333% 20.000%,#c77c2f 20.000% 21.667%,#bc9e7e 21.667% 23.333%,#d9d2c9 23.333% 25.000%,#eae7e4 25.000% 26.667%,#ebe8e5 26.667% 28.333%,#eae8e4 28.333% 30.000%,#ebe8e5 30.000% 31.667%,#ebe9e6 31.667% 33.333%,#ece9e6 33.333% 35.000%,#ece9e6 35.000% 36.667%,#ece9e6 36.667% 38.333%,#ece9e6 38.333% 40.000%,#ece9e6 40.000% 41.667%,#ece9e6 41.667% 43.333%,#ece9e6 43.333% 45.000%,#edeae7 45.000% 46.667%,#ece9e6 46.667% 48.333%,#ece9e6 48.333% 50.000%,#ece9e6 50.000% 51.667%,#d7cfc5 51.667% 53.333%,#c1af9b 53.333% 55.000%,#beaa91 55.000% 56.667%,#bca88d 56.667% 58.333%,#baa78a 58.333% 60.000%,#b5a781 60.000% 61.667%,#a8ab70 61.667% 63.333%,#9aab64 63.333% 65.000%,#88ab54 65.000% 66.667%,#7ea64c 66.667% 68.333%,#79a248 68.333% 70.000%,#709b37 70.000% 71.667%,#6b9630 71.667% 73.333%,#66932c 73.333% 75.000%,#629126 75.000% 76.667%,#628f23 76.667% 78.333%,#648f23 78.333% 80.000%,#658e23 80.000% 81.667%,#678e23 81.667% 83.333%,#678e23 83.333% 85.000%,#678e23 85.000% 86.667%,#678e23 86.667% 88.333%,#678e23 88.333% 90.000%,#688e23 90.000% 91.667%,#688e23 91.667% 93.333%,#688e23 93.333% 95.000%,#688e23 95.000% 96.667%,#688e23 96.667% 98.333%,#678e23 98.333% 100.000%)}
  .names{gap:2px}
  .names button{min-height:36px;flex-direction:row;justify-content:flex-start;gap:8px;padding:2px 10px;font-size:15px;background:none}
@@ -201,6 +218,7 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
  .care li{break-inside:avoid}
  .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
 }
+@media(min-width:821px) and (max-width:1023.9px){.loud i{display:none}.loud span{text-transform:capitalize}.now{padding-right:126px}.now span{font-size:15px}}
 @media(min-width:821px) and (max-width:1120px){ol{grid-template-columns:1fr 1fr}ol>li:nth-child(3){grid-column:1/3;order:0}.try dl{grid-template-columns:1fr}}
 @media(min-width:1101px){
  .slope{display:block}
@@ -209,7 +227,7 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
 }
 @media(min-width:1200px){h1{font-size:96px}h2{font-size:60px}}
 @media(min-width:1600px){h1{font-size:120px}}
-@media(min-width:2200px) and (min-height:1000px){body{font-size:22px}h1{font-size:168px}h2{font-size:84px}h3{font-size:26px}.intro p{font-size:30px}.get .button{font-size:44px}.get p,.names button,footer{font-size:19px}.now strong{font-size:32px}}
+@media(min-width:2200px) and (min-height:1000px){body{font-size:22px}h1{font-size:168px}h2{font-size:84px}h3{font-size:26px}.intro p{font-size:30px}.get .button{font-size:44px}.get p,.names button,.loud,footer{font-size:19px}.now{padding-right:230px}.now strong{font-size:32px}}
 @media(min-width:821px) and (max-height:700px){h1{font-size:72px}}
 @media(min-width:821px) and (max-aspect-ratio:17/10){.frame{--fade:linear-gradient(transparent 1%,#000 10%);top:auto;bottom:0;height:56vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button.docked{animation:none}}
@@ -342,7 +360,7 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
  <p>This page has one download button, the gold one. No ads, no sign-up.</p>
  <p>To check your zip, its SHA-256 is <code>2e97dd6672aaa886a2f1ee1705da7391177b9e708d92c39f47ced5aab5ce422e</code></p>
  <p>Free to use, alone, on servers and in videos. Please link to this page and do not upload the files elsewhere.</p>
- <p>Everything you see here was recorded in the game with this mod. The year, the fall and the flood are time lapses with one picture per Minecraft day. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+ <p>Everything you see here was recorded in the game with this mod. The year, the fall and the flood are time lapses with one picture per Minecraft day. The sound was mixed for this page, mostly from the game's own sounds. The storm wind is only here, the mod itself adds none. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 </footer>
 <script>
 (function () {
@@ -361,7 +379,7 @@ var NOTES = [[1, 'The first trees turn, at the very top.'], [4, 'Gold is halfway
   [39, 'Green again. Snow hides in the shade.'], [44, 'Only the shady corners are still white.'], [46, 'The last patch of snow melts.'], [49, 'Long, quiet days.'], [54, 'The grass dries out. Careful with fire.']];
 var NAMES = ['Fall', 'Winter', 'Spring', 'Summer'];
 var film = $('#film'), bar = $('#day'), now = $('#now'), note = $('#note'), play = $('#play'), names = all('.names button');
-var day = FIRST, want = -1, running = false;
+var day = FIRST, want = -1, running = false, hush = false;     // hush: the year was paused, so it is silent too
 
 function show(d) {
   day = d;
@@ -395,14 +413,31 @@ function state(on) {
   play.setAttribute('aria-label', on ? 'Pause the year' : 'Let the year pass');
 }
 function start() {
+  clearTimeout(idle);
   var p = film.play();
   state(true);
   if (p) p.catch(function () { state(false); });
 }
-function stop() { film.pause(); state(false); }
-bar.addEventListener('input', function () { stop(); show(+bar.value); seek(at(day)); });
-play.addEventListener('click', function () { if (running) stop(); else { if (want < 0) seek(at(day)); start(); } });
-names.forEach(function (b) { b.addEventListener('click', function () { stop(); show(+b.dataset.day); seek(at(day)); }); });
+function stop() { clearTimeout(idle); film.pause(); state(false); }
+var idle = 0, held = false, rest = calm || thrifty;      // rest: somebody wants the year to stand still
+function later() {                               // nobody touches the handle for three seconds: the year goes on by itself
+  clearTimeout(idle);
+  if (!rest && !held && !running) idle = setTimeout(function () {
+    if (document.hidden) later(); else if (near) start(); else state(true);    // out of sight: it goes on as soon as it is back
+  }, 3000);
+}
+function turn(d) { stop(); show(d); seek(at(day)); hush = false; later(); }
+function free() { if (held) { held = false; later(); } }
+bar.addEventListener('pointerdown', function () { held = true; clearTimeout(idle); });
+addEventListener('pointerup', free);
+addEventListener('pointercancel', free);
+bar.addEventListener('blur', free);
+bar.addEventListener('input', function () { turn(+bar.value); });
+play.addEventListener('click', function () {
+  rest = hush = running;
+  if (running) stop(); else { if (want < 0) seek(at(day)); start(); }
+});
+names.forEach(function (b) { b.addEventListener('click', function () { turn(+b.dataset.day); }); });
 function follow() {
   if (running && !film.paused && !film.seeking && want < 0) {
     var d = (Math.floor(film.currentTime / LONG + 0.001) + FIRST - 1) % 60 + 1;
@@ -410,7 +445,7 @@ function follow() {
   }
 }
 var last = film.querySelector('source:last-child');
-last.addEventListener('error', function () { stop(); });
+last.addEventListener('error', function () { rest = true; stop(); });
 show(FIRST);
 
 /* ---------- weather over the title: leaves and snow lie on the letters ---------- */
@@ -528,11 +563,11 @@ var hut = $('#hut'), step = $('#step'), say = $('#say'), k = 0;
 var ACTS = [[0, 0, 4.333], [4.333, 4.333, 7.667], [7.667, 11.0, 13.333], [13.333, 17.0, 20.0]];                             // [from, loop from, to] in seconds
 var TEXT = [['Outside. This is where you lose hearts.', 'Go inside'], ['Inside. Nothing hurts you here, but it is still cold and blue.', 'Put up a torch'],
   ['One torch. Better, but not warm yet.', 'Put up another torch'], ['Two torches. The house is warm and the blue is gone.', 'Back out into the storm']];
-var hutOff = calm || thrifty, hutHold = button(hut, 'the blizzard');
+var hutOff = calm || thrifty, hutStill = false, hutHold = button(hut, 'the blizzard');
 hut.loop = false;
-hutHold.addEventListener('click', function () { hutOff = !hut.paused; if (hutOff) hut.pause(); else turn(); });
+hutHold.addEventListener('click', function () { hutOff = hutStill = !hut.paused; if (hutOff) hut.pause(); else enter(); });
 var clock = 0;
-function turn() { go(hut); clearTimeout(clock); round(); }
+function enter() { go(hut); clearTimeout(clock); round(); }
 function round() {                               // stay inside the piece that belongs to this step
   if (hut.paused && !hut.ended) return;
   var a = ACTS[k], left = a[2] - 0.06 - hut.currentTime;
@@ -542,9 +577,147 @@ function round() {                               // stay inside the piece that b
 step.addEventListener('click', function () {
   k = (k + 1) % 4;
   say.textContent = TEXT[k][0]; step.textContent = TEXT[k][1];
-  if (hutOff) { ready(hut); hut.currentTime = ACTS[k][1]; } else { hut.currentTime = ACTS[k][0]; turn(); }
+  if (hutOff) { ready(hut); hut.currentTime = ACTS[k][1]; } else { hut.currentTime = ACTS[k][0]; enter(); }
+  inside(true);
 });
-watch(hut, function (on) { if (on && !hutOff) turn(); else if (!on) hut.pause(); }, 0.35);
+watch(hut, function (on) { if (on && !hutOff) enter(); else if (!on) hut.pause(); }, 0.35);
+
+/* ---------- sound: silent, and nothing of it is loaded, until somebody asks for it ---------- */
+var SOUND = {"fall": [[0.1, 8.4]], "roof": [[0.1, 9.9667]], "avalanche": [[0.1, 8.9667]], "river": [[0.1, 6.9333]], "fire": [[0.1, 7.5333]], "blizzard": [[0.1, 12], [12.3, 9], [21.5, 0.9], [22.6, 0.9], [23.7, 0.9]], "year": [[0.1, 10], [10.3, 10], [20.5, 10], [30.7, 10]]};                           // where the pieces lie in each file: [from, how long] in seconds
+var Ears = window.AudioContext || window.webkitAudioContext, loud = false, ctx = null, main = null, sources = [], bells = [], ticker = 0, files = {}, over = null;
+function load(f) {
+  if (!files[f]) files[f] = { b: null, p: fetch('clips/' + f + '.m4a').then(function (r) { if (!r.ok) throw r; return r.arrayBuffer(); })
+    .then(function (a) { return new Promise(function (ok, no) { var q = ctx.decodeAudioData(a, ok, no); if (q && q.catch) q.catch(no); }); }).then(function (b) { files[f].b = b; hear(); }, function () {}) };
+  return files[f].b;
+}
+function glide(param, v, s) { param.cancelScheduledValues(ctx.currentTime); param.setTargetAtTime(v, ctx.currentTime, s); }
+function voice(f, n, to, pos, loops) {           // one piece, from a place in the middle of it
+  var a = SOUND[f][n], s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime;
+  s.buffer = files[f].b;
+  g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(1, t, 0.015);
+  s.connect(g); g.connect(to);
+  if (loops) { s.loop = true; s.loopStart = a[0]; s.loopEnd = a[0] + a[1]; s.start(t, a[0] + pos); } else s.start(t, a[0] + pos, Math.max(0.01, a[1] - pos));
+  return { end: function (fade) { glide(g.gain, 0, fade / 4); s.stop(ctx.currentTime + fade); }, where: function () { var p = pos + ctx.currentTime - t; return loops ? p % a[1] : p; } };
+}
+function up() { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+function lag() { return Math.max(0, Math.min(0.4, ctx.outputLatency || 0) - 0.04); }      // wireless headphones are late, the picture is a little late too
+/** box = what has to be on the screen, on = does it sound now, keep = starts, holds and ends its voices */
+function source(f, box, side, on, keep) { sources.push({ f: f, box: box, side: side, on: on, keep: keep, out: null, g: 0 }); }
+function hear() {                                // what fills the screen is what you hear
+  if (!loud) return;
+  var vh = innerHeight, total = 0, one = null;
+  sources.forEach(function (s) {
+    var r = s.box.getBoundingClientRect(), part = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh);
+    s.w = part > 0.15 && s.on() ? Math.min(1, (part - 0.15) / 0.6) : 0;
+    if (r.height && r.bottom > -vh && r.top < 2 * vh) load(s.f);
+    else if (!s.g && files[s.f] && files[s.f].b && (r.bottom < -3 * vh || r.top > 4 * vh)) delete files[s.f];      // far away: make room again
+    if (s.w && s.box === over) one = s;
+  });
+  sources.forEach(function (s) { if (one && s !== one) s.w *= 0.2; total += s.w; });      // the clip under the mouse goes first
+  sources.forEach(function (s) {
+    var g = total ? s.w * s.w / total : 0, b = files[s.f] && files[s.f].b;
+    if (!s.out) { s.out = ctx.createGain(); s.out.gain.value = 0; var p = ctx.createStereoPanner && s.side ? ctx.createStereoPanner() : null; if (p) { p.pan.value = s.side; s.out.connect(p); p.connect(main); } else s.out.connect(main); }
+    if (g !== s.g) { if (!s.g && g) { s.out.gain.cancelScheduledValues(0); s.out.gain.value = g; } else glide(s.out.gain, g, 0.12); s.g = g; }
+    if (b) s.keep(s, g > 0);
+  });
+}
+function along(v, loops) {                       // the sound of a clip stays with its picture
+  var now = null, off = 0;
+  return function (s, on) {
+    if (on && (v.seeking || v.readyState < 3)) return;      // it jumps or waits for data: a moment later we know more
+    var n = SOUND[s.f][0][1], want = v.currentTime + lag();
+    if (loops) want %= n;
+    if (now) {
+      var d = want - now.where();
+      if (loops) d = ((d + n / 2) % n + n) % n - n / 2;
+      off = Math.abs(d) > 0.09 ? off + 1 : 0;
+      if (!on || Math.abs(d) > 0.4 || off > 1) { now.end(on ? 0.12 : 0.3); now = null; off = 0; }
+    }
+    if (on && !now && want < n) now = voice(s.f, 0, s.out, want, loops);
+  };
+}
+function plays(v) { return function () { return !v.paused && !v.ended; }; }
+all('video[data-loop]').forEach(function (v) {
+  var f = /(\w+)\.mp4/.exec(v.getAttribute('src'))[1];
+  source(f, v, f === 'river' && wide.matches ? -0.4 : f === 'fire' && wide.matches ? 0.4 : 0, plays(v), along(v, true));
+});
+source('avalanche', white, 0, plays(white), along(white, false));
+// the year: four pieces at once, the day says how loud each of them is
+source('year', film.parentNode, 0, function () { return !hush; }, (function () {
+  var v = null;
+  return function (s, on) {
+    if (on && !v) v = [0, 1, 2, 3].map(function (n) { var g = ctx.createGain(); g.gain.value = 0; g.connect(s.out); return { g: g, v: voice('year', n, g, 0, true), m: -1 }; });
+    if (!on && v && !s.g) { v.forEach(function (x) { x.v.end(0.6); }); v = null; }
+    if (v) { var d = day < 3 ? day + 60 : day; [[2, 3, 13, 17], [13, 17, 30, 34], [30, 34, 45, 49], [45, 49, 59, 63]].forEach(function (a, n) {
+      var m = Math.sqrt(Math.max(ramp(d, a[0], a[1], a[2], a[3]), n ? 0 : ramp(d, 59, 63, 70, 80)));
+      if (m !== v[n].m) { glide(v[n].g.gain, m, 0.15); v[n].m = m; }
+    }); }
+  };
+})());
+// the blizzard: wind, which gets dull behind a wall, and a fire for every torch
+var gale = null, bell = 0;
+function inside(click) {
+  if (gale) { glide(gale.low.frequency, k ? 360 : 16000, 0.07); glide(gale.wind.gain, k ? 0.8 : 1, 0.07); glide(gale.fire.gain, [0, 0, 0.6, 1][k], 0.2); }
+  if (click && gale) bell = k === 1 ? 2 : k ? 4 : 3;
+  hear();
+}
+source('blizzard', hut, 0, function () { return !hutStill; }, function (s, on) {
+  if (on && !gale) {
+    gale = { low: ctx.createBiquadFilter(), wind: ctx.createGain(), fire: ctx.createGain() };
+    gale.low.type = 'lowpass'; gale.low.Q.value = 0.4; gale.low.frequency.value = k ? 360 : 16000; gale.wind.gain.value = k ? 0.8 : 1; gale.fire.gain.value = [0, 0, 0.6, 1][k];
+    gale.low.connect(gale.wind); gale.wind.connect(s.out); gale.fire.connect(s.out);
+    gale.v = [voice('blizzard', 0, gale.low, 0, true), voice('blizzard', 1, gale.fire, 0, true)];
+  }
+  if (on && bell) voice('blizzard', bell, s.out, 0, false);
+  bell = 0;
+  if (!on && gale) { gale.v.forEach(function (v) { v.end(0.6); }); gale = null; }
+});
+function speaker(b) {
+  b.type = 'button';
+  b.addEventListener('click', function () { sound(!loud); });
+  bells.push(b); tell(b);
+  return b;
+}
+function tell(b) {
+  var t = loud ? 'Turn off ' : 'Turn on ', w = b.querySelector('i');
+  b.classList.toggle('on', loud);
+  if (w) w.textContent = t;
+  b.setAttribute('aria-label', t + 'sound');
+}
+function sound(on) {
+  loud = on;
+  bells.forEach(tell);
+  clearInterval(ticker);
+  if (on) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}      // also when the phone is set to silent: somebody has just asked for it
+    if (!ctx) { ctx = new Ears(); main = ctx.createGain(); main.gain.value = 0; main.connect(ctx.destination); }
+    for (var f in files) if (!files[f].b) delete files[f];
+    hush = false;
+    up();
+    glide(main.gain, 0.85, 0.08);
+    ticker = setInterval(hear, 200);
+    hear();
+  } else {
+    glide(main.gain, 0, 0.05);
+    setTimeout(function () { if (!loud) { ctx.suspend(); try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {} } }, 400);
+  }
+}
+if (Ears && window.fetch) {
+  var big = document.createElement('button');
+  big.className = 'loud'; big.innerHTML = '<svg viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v-1h1v-1h1v-1h2v10h-2v-1h-1v-1h-1v-1h-2z"/><path class="w" d="M8 4h1v4h-1zM10 2h1v1h1v6h-1v1h-1v-1h1v-6h-1z"/><path class="x" d="M8 3h1v1h1v1h1v-1h1v-1h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1v-1h-1v1h-1v1h-1v-1h1v-1h1v-2h-1v-1h-1z"/></svg><span><i></i>sound</span>';
+  $('.now').insertAdjacentElement('afterend', speaker(big));
+  all('video[data-loop],#hut,#white').forEach(function (v) {
+    var b = document.createElement('button');
+    b.className = 'hear'; b.innerHTML = '<svg viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v-1h1v-1h1v-1h2v10h-2v-1h-1v-1h-1v-1h-2z"/><path class="w" d="M8 4h1v4h-1zM10 2h1v1h1v6h-1v1h-1v-1h1v-6h-1z"/><path class="x" d="M8 3h1v1h1v1h1v-1h1v-1h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1v-1h-1v1h-1v1h-1v-1h1v-1h1v-2h-1v-1h-1z"/></svg>';
+    v.parentNode.appendChild(speaker(b));
+    ['play', 'playing', 'pause', 'seeked', 'ended'].forEach(function (e) { v.addEventListener(e, hear); });
+    v.parentNode.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = v; hear(); } });
+    v.parentNode.addEventListener('pointerleave', function () { if (over === v) { over = null; hear(); } });
+  });
+  bar.addEventListener('input', hear);
+  document.addEventListener('visibilitychange', function () { if (loud) { if (document.hidden) ctx.suspend(); else { up(); hear(); } } });
+  addEventListener('pointerup', function () { if (loud && ctx.state !== 'running') up(); });      // a phone call can take the sound away
+}
 
 /* ---------- the one download button stays with you ---------- */
 var get = $('#get'), gold = $('.button');
