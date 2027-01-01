@@ -245,8 +245,8 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
   <p>A free mod that gives Minecraft four real seasons. Fall rolls down the mountains, snow breaks your flat roof, and one snowball can start an avalanche.</p>
  </div>
  <div class="get" id="get">
-  <a class="button" href="files/UmaSeasons-1.1.0.zip" download>Download</a>
-  <p>Version 1.1.0, one zip, 231 KB.<br>For Minecraft Java 26.3 with Fabric.</p>
+  <a class="button" href="files/UmaSeasons-1.2.0.zip" download>Download</a>
+  <p>Version 1.2.0, one zip, 385 KB.<br>For Minecraft Java 26.3 with Fabric.</p>
   <div class="phone"><p>On your phone? The mod runs on a computer.</p><button class="plain" type="button" id="send">Send yourself the link</button></div>
  </div>
  <canvas id="weather" aria-hidden="true"></canvas>
@@ -262,7 +262,7 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
  <div class="words">
   <h2>Fall starts at the top</h2>
   <p>Higher up it is colder, so the peaks turn first and the color climbs down to your house. Then the leaves really drop. The wind piles them up behind every wall, and a deep pile breaks your fall.</p>
-  <p>Fill your chests now. Nothing grows in winter.</p>
+  <p>Fill your chests now. In winter nothing grows, and you cannot plant or harvest.</p>
  </div>
  <figure class="clip"><video data-loop muted loop playsinline controls preload="none" width="1024" height="576" poster="clips/fall.jpg" src="clips/fall.mp4" aria-label="The porch of the cabin in fall. The trees turn orange, fallen leaves pile up against the wood stack and the fence, then the first snow covers everything."></video></figure>
 </section>
@@ -286,6 +286,7 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
  <div class="words">
   <h2>Blizzards turn your world blue</h2>
   <p>Out in the storm you lose hearts and get hungry twice as fast. A house stops that. The blue only leaves when the house is warm: two torches, or one fire.</p>
+  <p>You have to go out? Fill the whole crafting table with leather. That coat keeps the cold out for 3 minutes. With two pieces in the middle it lasts 6.</p>
   <p class="say" id="say" aria-live="polite">Outside. This is where you lose hearts.</p>
   <button class="plain" type="button" id="step">Go inside</button>
  </div>
@@ -295,12 +296,12 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
  <section class="band spring">
   <figure class="clip"><video data-loop muted loop playsinline controls preload="none" width="1024" height="576" poster="clips/river.jpg" src="clips/river.mp4" aria-label="A river rises over a wheat field on its bank. When it goes back the wheat is gone."></video></figure>
   <div class="words"><h2>Then it all melts</h2>
-  <p>Snow in the sun goes first, so the last white patches are a copy of the shadows. The water runs into the rivers, and for some days they climb over low banks. Bring your harvest in, or it floats away.</p></div>
+  <p>Snow in the sun goes first, so the last white patches are a copy of the shadows. The water runs into the rivers, and for some days they climb over low banks. Bring your harvest in, or it floats away. The field itself stays.</p></div>
  </section>
  <section class="band summer">
   <figure class="clip"><video data-loop muted loop playsinline controls preload="none" width="896" height="504" poster="clips/fire.jpg" src="clips/fire.mp4" aria-label="A line of fire runs through a dry meadow towards the camera and leaves burnt ground."></video></figure>
   <div class="words"><h2>And dries out</h2>
-  <p>Small ponds dry up and the grass turns yellow. One dry lightning strike can send a fire running with the wind until it meets water. Burnt ground grows new trees fast.</p></div>
+  <p>Small ponds dry up and the grass turns yellow. One dry lightning strike can send a fire running with the wind until it meets water. It leaves black, charred ground, and new trees grow there fast.</p></div>
  </section>
 </div>
 <section class="band how" id="install">
@@ -335,7 +336,8 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
  <ul>
   <li><strong>Make a copy of your world first.</strong> The mod changes the land.</li>
   <li>Flat roofs of wood, wool, glass or hay break under deep snow while you are near. Stairs and stone hold.</li>
-  <li>Spring floods can wash crops off low river banks.</li>
+  <li>In winter and in thunderstorms nobody can plant or harvest.</li>
+  <li>Spring floods wash the crops off fields on low river banks. A wall one block high keeps the water out.</li>
   <li>Summer fires burn forests. In the wild they keep about 15 blocks away from a bed. A wooden house without a bed can burn.</li>
   <li>Avalanches can hurt you.</li>
   <li>Each of these can be switched off in <code>config/uma_seasons.properties</code>.</li>
@@ -347,20 +349,21 @@ footer p{max-width:90ch;margin-bottom:10px;overflow-wrap:anywhere}
   <div><dt>"Incompatible mods found"</dt><dd>Your Minecraft is not 26.3, or your Fabric is old. Do step 1 again.</dd></div>
   <div><dt><code>/season</code> does nothing</dt><dd>The files are in the wrong mods folder, or you did not start the Fabric profile.</dd></div>
   <div><dt>The year does not move</dt><dd>Time stands still in your world. Type <code>/gamerule advance_time true</code></dd></div>
+  <div><dt>I cannot plant or harvest</dt><dd>It is winter there (high up it comes earlier), or there is a thunderstorm. Write <code>farmingStops=false</code> into the settings file to switch that off.</dd></div>
   <div><dt>Nothing turns orange in fall</dt><dd>Jungles, savannas, deserts and evergreen trees keep their looks. Go to an oak or birch forest.</dd></div>
  </dl>
 </section>
 <section class="band more">
  <div><h3>With friends</h3><p>Everybody needs the same version, and so does the server. A friend without the mod gets a message that says what is missing. A server only needs the file <code>uma_seasons</code>.</p></div>
- <div><h3>Updates</h3><p>The second file, <code>uma_updater</code>, looks at this page once per game start. If something is new it says "New pending update" and tells you what would happen. It downloads nothing until you press the button. You can leave it out.</p></div>
+ <div><h3>Updates</h3><p>The second file, <code>uma_updater</code>, looks at this page once per game start. If something is new it says "New pending update" and tells you what would happen. It downloads nothing until you press the button. You can leave it out.</p><p>New in 1.2.0: leather coats, blocks that rest on snow and slabs instead of floating, leaves that lie like snow, floods that spare the field, and a game that needs less memory (about 3 GB with normal settings).</p></div>
  <div><h3>Get rid of it</h3><p>Close the game and delete the two files, best in summer. Snow that lies there stays, piles of leaves vanish.</p></div>
 </section>
 </main>
 <footer>
  <p>This page has one download button, the gold one. No ads, no sign-up.</p>
- <p>To check your zip, its SHA-256 is <code>2e97dd6672aaa886a2f1ee1705da7391177b9e708d92c39f47ced5aab5ce422e</code></p>
+ <p>To check your zip, its SHA-256 is <code>bf9abe8611a79f4208add5a59009945ff6bf37386fe9d57124f3adcf362db551</code></p>
  <p>Free to use, alone, on servers and in videos. Please link to this page and do not upload the files elsewhere.</p>
- <p>Everything you see here was recorded in the game with this mod. The year, the fall and the flood are time lapses with one picture per Minecraft day. The sound was mixed for this page, mostly from the game's own sounds. The storm wind is only here, the mod itself adds none. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+ <p>Everything you see here was recorded in the game with this mod, in version 1.1.0. Leaves, floods and burnt ground look different now. The year, the fall and the flood are time lapses with one picture per Minecraft day. The sound was mixed for this page, mostly from the game's own sounds. The storm wind is only here, the mod itself adds none. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 </footer>
 <script>
 (function () {

@@ -3,13 +3,15 @@
   {
    "id": "uma_seasons",
    "name": "Uma Seasons",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "minecraft": "~26.3",
-   "file": "uma_seasons-1.1.0.jar",
-   "size": 225150,
-   "sha256": "d53f00bf8e953844a3107d10af63715dca3f44ccf7be340d010240217ceab3a0",
+   "file": "uma_seasons-1.2.0.jar",
+   "size": 392306,
+   "sha256": "36675a0a720de5292a22fb183acb98531de36387c0d3c6d3ee21025b7b19f3ba",
    "news": [
-    "The first public version: four seasons, blizzards, avalanches, floods and wild fires"
+    "Nothing floats: blocks rest on snow, leaves and slabs",
+    "Leather coats for blizzards, leaves that lie like snow",
+    "No farming in winter and thunderstorms, less memory"
    ]
   },
   {
